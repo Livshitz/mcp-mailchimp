@@ -9,6 +9,16 @@ bun run src/mcp/cli.ts --stdio     # stdio mode (for MCP integration)
 bun run src/mcp/cli.ts --port 3855 # HTTP mode
 ```
 
+## Add to your MCP host
+
+Wire the server into an MCP host (Claude Code, Cursor, …) by adding it to your `.mcp.json` (or run `claude mcp add`), launching it from your local clone:
+
+```json
+{ "mcpServers": { "mailchimp": { "command": "bun", "args": ["run", "/abs/path/to/mcp-mailchimp/src/mcp/cli.ts", "--stdio"], "env": { "MAILCHIMP_API_KEY": "abc123-us6" } } } }
+```
+
+> npm package coming soon — run from source for now.
+
 ## Env Vars
 
 | Variable | Required | Description |
